@@ -6,7 +6,7 @@ export class Todo {
     this.description = description;
     this.dueDate = dueDate;
     this.priority = priority;
-    this.tasks = [];
+    this.subtasks = [];
   }
 
   get id() {
@@ -14,7 +14,7 @@ export class Todo {
   }
 
   addSubtask(description) {
-    this.tasks.push(new Subtask(description));
+    this.subtasks.push(new Subtask(description));
   }
 }
 

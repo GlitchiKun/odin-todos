@@ -20,7 +20,7 @@ export function renderTodo(todo) {
 
   details.appendChild(summary);
 
-  for (const task of todo.tasks) {
+  for (const task of todo.subtasks) {
     details.appendChild(renderTask(task));
   }
 

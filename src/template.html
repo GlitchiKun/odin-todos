@@ -15,7 +15,11 @@
       <nav>
         <h2>
           Projects
-          <button class="add-project-button" command="show-modal" commandfor="add-project-dialog">
+          <button
+            class="add-project-button"
+            command="show-modal"
+            commandfor="add-project-dialog"
+          >
             <span class="material-symbols-outlined">add</span>
           </button>
         </h2>
@@ -27,20 +31,52 @@
 
     <dialog id="add-project-dialog">
       <form method="dialog">
-        <div class="input-container"></div>
-        <label for="project-name">Project name</label>
-        <input type="text" name="project-name" id="project-name" required/>
-      </div>
-      <div class="input-container">
-        <label for="project-name">Project description</label>
-        <textarea
-          name="project-description"
-          id="project-description"
-        >
-      </textarea>
+        <div class="input-container">
+          <label for="project-name">Project name</label>
+          <input type="text" name="project-name" id="project-name" required />
+        </div>
+        <div class="input-container">
+          <label for="project-name">Project description</label>
+          <textarea name="project-description" id="project-description">
+          </textarea>
         </div>
         <button type="submit">Valider</button>
-        <button type="button" commandfor="add-project-dialog" command="close">Fermer</button>
+        <button type="button" commandfor="add-project-dialog" command="close">
+          Fermer
+        </button>
+      </form>
+    </dialog>
+
+    <dialog id="add-todo-dialog">
+      <form method="dialog">
+        <div class="input-container">
+          <label for="todo-name">Todo name</label>
+          <input type="text" name="todo-name" id="todo-name" required />
+        </div>
+        <div class="input-container">
+          <label for="todo-name">Todo description</label>
+          <textarea name="todo-description" id="todo-description"> </textarea>
+        </div>
+        <div class="input-container">
+          <label for="todo-due-date">Todo due date</label>
+          <input
+            type="datetime-local"
+            name="todo-due-date"
+            id="todo-due-date"
+          />
+        </div>
+        <div class="input-container">
+          <label for="todo-priority">Todo priority</label>
+          <select name="todo-priority" id="todo-priority">
+            <option value="low">Low</option>
+            <option value="normal">Normal</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <button type="submit">Valider</button>
+        <button type="button" commandfor="add-todo-dialog" command="close">
+          Fermer
+        </button>
       </form>
     </dialog>
   </body>

@@ -12,6 +12,7 @@ function main() {
   showProject(projects.at(0));
 
   handleProjectCreation(projects);
+  handleTodoCreation(projects);
 }
 
 function init_projects() {
@@ -71,7 +72,30 @@ function handleProjectCreation(projects) {
       new Project(data.get("project-name"), data.get("project-description")),
     );
 
+    project_creation_form.reset();
     refreshProjectList(projects);
+  });
+}
+
+function handleTodoCreation(projects) {
+  const todo_creation_form = document.querySelector("#add-todo-dialog > form");
+
+  todo_creation_form.addEventListener("submit", (e) => {
+    const project = projects.getProjectById(
+      document.querySelector("main").dataset.projectId,
+    );
+    const data = new FormData(e.target);
+
+    project.addTodo(
+      new Todo(
+        data.get("todo-name"),
+        data.get("todo-description"),
+        data.get("todo-due-date"),
+        data.get("todo-priority"),
+      ),
+    );
+    todo_creation_form.reset();
+    showProject(project);
   });
 }
 
