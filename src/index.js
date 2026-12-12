@@ -2,16 +2,18 @@ import "./styles.css";
 import { Todo } from "./model/todo.js";
 import { renderTodo } from "./view/todo.js";
 import { renderProject, renderProjectsList } from "./view/project.js";
-import { Project } from "./model/project.js";
+import { Project, Projects } from "./model/project.js";
 
 function main() {
   const projects = init_project();
 
-  const project_li = document.querySelector(".projects-list");
-  project_li.replaceWith(renderProjectsList(projects));
+  const project_ul = document.querySelector(".projects-list");
+  project_ul.replaceWith(renderProjectsList(projects));
 
   const main = document.querySelector("main");
-  main.replaceWith(renderProject(projects[0]));
+  main.replaceWith(renderProject(projects.at(0)));
+
+  handleProjectSelection(projects);
 }
 
 function init_project() {
@@ -37,7 +39,20 @@ function init_project() {
   housekeeping_project.addTodo(todo2);
   housekeeping_project.addTodo(todo3);
 
-  return [default_project, housekeeping_project];
+  return new Projects(default_project, housekeeping_project);
+}
+
+function handleProjectSelection(projects) {
+  for (const project_a of document.querySelectorAll(".projects-list a")) {
+    project_a.addEventListener("click", (e) => {
+      e.preventDefault();
+      document
+        .querySelector("main")
+        .replaceWith(
+          renderProject(projects.getProjectById(project_a.dataset.projectId)),
+        );
+    });
+  }
 }
 
 main();

@@ -29,6 +29,7 @@ export function renderProjectsList(projects) {
     const li = document.createElement("li");
     const a = document.createElement("a");
     a.classList.add("project-list-item");
+    a.dataset.projectId = project.id;
     a.textContent = project.name;
     a.href = "";
     li.appendChild(a);

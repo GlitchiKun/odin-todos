@@ -1,3 +1,30 @@
+export class Projects {
+  #projects;
+  constructor(...projects) {
+    this.#projects = projects;
+  }
+
+  at(i) {
+    return this.#projects.at(i);
+  }
+
+  [Symbol.iterator]() {
+    return this.#projects[Symbol.iterator]();
+  }
+
+  getProjectById(id) {
+    return this.#projects.find((project) => project.id == id);
+  }
+
+  addProject(project) {
+    this.#projects.push(project);
+  }
+
+  removeProjectById(project_id) {
+    this.#projects = this.#projects.filter((p) => p.id != project_id);
+  }
+}
+
 export class Project {
   #id;
   #todos;
@@ -16,9 +43,11 @@ export class Project {
     return this.#todos;
   }
 
+  get id() {
+    return this.#id;
+  }
+
   removeTodoByTodoId(id) {
-    this.#todos = this.#todos.filter((t) => {
-      t.id != id;
-    });
+    this.#todos = this.#todos.filter((t) => t.id != id);
   }
 }
