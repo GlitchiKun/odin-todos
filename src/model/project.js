@@ -12,6 +12,10 @@ export class Project {
     this.#todos.push(todo);
   }
 
+  get todos() {
+    return this.#todos;
+  }
+
   removeTodoByTodoId(id) {
     this.#todos = this.#todos.filter((t) => {
       t.id != id;

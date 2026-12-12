@@ -13,15 +13,15 @@ export class Todo {
     return this.#id;
   }
 
-  addtask(task_description) {
-    this.tasks.push(new Task(task_description));
+  addSubtask(description) {
+    this.tasks.push(new Subtask(description));
   }
 }
 
-class Task {
+class Subtask {
   #id;
-  constructor(task_description) {
-    this.description = task_description;
+  constructor(description) {
+    this.description = description;
     this.isDone = false;
   }
 
