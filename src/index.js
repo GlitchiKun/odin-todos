@@ -5,18 +5,16 @@ import { renderProject, renderProjectsList } from "./view/project.js";
 import { Project, Projects } from "./model/project.js";
 
 function main() {
-  const projects = init_project();
+  const projects = init_projects();
 
-  const project_ul = document.querySelector(".projects-list");
-  project_ul.replaceWith(renderProjectsList(projects));
+  refreshProjectList(projects);
 
-  const main = document.querySelector("main");
-  main.replaceWith(renderProject(projects.at(0)));
+  showProject(projects.at(0));
 
-  handleProjectSelection(projects);
+  handleProjectCreation(projects);
 }
 
-function init_project() {
+function init_projects() {
   const default_project = new Project("Default", "The default project");
   const housekeeping_project = new Project(
     "House keeping",
@@ -42,17 +40,39 @@ function init_project() {
   return new Projects(default_project, housekeeping_project);
 }
 
+function refreshProjectList(projects) {
+  const project_ul = document.querySelector(".projects-list");
+  project_ul.replaceWith(renderProjectsList(projects));
+  handleProjectSelection(projects);
+}
+
+function showProject(project) {
+  const main = document.querySelector("main");
+  main.replaceWith(renderProject(project));
+}
+
 function handleProjectSelection(projects) {
   for (const project_a of document.querySelectorAll(".projects-list a")) {
     project_a.addEventListener("click", (e) => {
       e.preventDefault();
-      document
-        .querySelector("main")
-        .replaceWith(
-          renderProject(projects.getProjectById(project_a.dataset.projectId)),
-        );
+      showProject(projects.getProjectById(project_a.dataset.projectId));
     });
   }
+}
+
+function handleProjectCreation(projects) {
+  const project_creation_form = document.querySelector(
+    "#add-project-dialog > form",
+  );
+  project_creation_form.addEventListener("submit", (e) => {
+    const data = new FormData(e.target);
+
+    projects.addProject(
+      new Project(data.get("project-name"), data.get("project-description")),
+    );
+
+    refreshProjectList(projects);
+  });
 }
 
 main();

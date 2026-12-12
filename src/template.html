@@ -4,15 +4,44 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Odin Todo List</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    />
   </head>
   <body>
     <header>
       <h1>Todos</h1>
       <nav>
-        <h2>Projects</h2>
+        <h2>
+          Projects
+          <button class="add-project-button" command="show-modal" commandfor="add-project-dialog">
+            <span class="material-symbols-outlined">add</span>
+          </button>
+        </h2>
+
         <ul class="projects-list"></ul>
       </nav>
     </header>
     <main></main>
+
+    <dialog id="add-project-dialog">
+      <form method="dialog">
+        <div class="input-container"></div>
+        <label for="project-name">Project name</label>
+        <input type="text" name="project-name" id="project-name" required/>
+      </div>
+      <div class="input-container">
+        <label for="project-name">Project description</label>
+        <textarea
+          name="project-description"
+          id="project-description"
+        >
+      </textarea>
+        </div>
+        <button type="submit">Valider</button>
+        <button type="button" commandfor="add-project-dialog" command="close">Fermer</button>
+      </form>
+    </dialog>
   </body>
 </html>

@@ -25,6 +25,11 @@ header {
   box-shadow: 0px 2px 5px #34403a;
 }
 
+::backdrop {
+  background: #34403a;
+  opacity: 0.75;
+}
+
 .project-list-item {
   text-decoration: none;
 }
