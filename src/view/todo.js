@@ -20,26 +20,34 @@ export function renderTodo(todo) {
 
   details.appendChild(summary);
 
-  for (const task of todo.subtasks) {
-    details.appendChild(renderTask(task));
-  }
+  details.appendChild(renderSubtask(todo));
 
   return details;
 }
 
-function renderTask(task) {
-  const div = document.createElement("div");
-  div.classList.add("task");
+function renderSubtask(todo) {
+  const subtasks_container = document.createElement("div");
+  subtasks_container.classList.add("subtasks-container");
 
-  const done_checkbox = document.createElement("input");
-  done_checkbox.type = "checkbox";
-  done_checkbox.checked = task.isDone;
-  div.appendChild(done_checkbox);
+  todo.subtasks.forEach((subtask, i) => {
+    const subtask_div = document.createElement("div");
+    subtask_div.classList.add("subtask");
 
-  const description = document.createElement("span");
-  description.classList.add("todo-description");
-  description.textContent = task.description;
-  div.appendChild(description);
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = subtask.isDone;
+    checkbox.id = `${todo.id}-subtask-${i}`
+    subtask_div.appendChild(checkbox);
 
-  return div;
+    //TODO à modifier, on ne peut pas cliquer sur le texte pour cocher la checkbox
+    const label = document.createElement("label");
+    label.classList.add("todo-description");
+    label.htmlFor = `${todo.id}-subtask-${i}`
+    label.textContent = subtask.description;
+    subtask_div.appendChild(label);
+
+    subtasks_container.appendChild(subtask_div);
+  });
+
+  return subtasks_container;
 }
