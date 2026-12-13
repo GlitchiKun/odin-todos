@@ -47,6 +47,10 @@ export class Project {
     return this.#id;
   }
 
+  getTodoById(id) {
+    return this.#todos.find((todo) => todo.id == id);
+  }
+
   removeTodoByTodoId(id) {
     this.#todos = this.#todos.filter((t) => t.id != id);
   }

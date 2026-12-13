@@ -2,6 +2,7 @@ import { renderTodo } from "./todo.js";
 
 export function renderProject(project) {
   const project_view = document.createElement("main");
+  project_view.classList.add("project");
 
   const title = document.createElement("h3");
   title.textContent = project.name;

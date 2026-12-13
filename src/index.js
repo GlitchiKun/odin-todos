@@ -58,8 +58,9 @@ function refreshProjectList(projects) {
 }
 
 function showProject(project) {
-  const main = document.querySelector("main");
-  main.replaceWith(renderProject(project));
+  const project_view = document.querySelector(".project");
+  project_view.replaceWith(renderProject(project));
+  handleCheckboxSubtask(project);
 }
 
 function handleProjectSelection(projects) {
@@ -92,7 +93,7 @@ function handleTodoCreation(projects) {
 
   todo_creation_form.addEventListener("submit", (e) => {
     const project = projects.getProjectById(
-      document.querySelector("main").dataset.projectId,
+      document.querySelector(".project").dataset.projectId,
     );
     const data = new FormData(e.target);
 
@@ -107,6 +108,19 @@ function handleTodoCreation(projects) {
     todo_creation_form.reset();
     showProject(project);
   });
+}
+
+function handleCheckboxSubtask(project) {
+  for (const checkbox of document.getElementsByClassName("subtask-checkbox")) {
+    checkbox.addEventListener("change", () => {
+      const todo_id_and_subtask_index = checkbox.id.split("-subtask-");
+      const todo_id = todo_id_and_subtask_index[0];
+      const subtask_index = todo_id_and_subtask_index[1];
+
+      const current_todo = project.getTodoById(todo_id);
+      current_todo.subtasks[subtask_index].isDone = checkbox.checked;
+    });
+  }
 }
 
 main();

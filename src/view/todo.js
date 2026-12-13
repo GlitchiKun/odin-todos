@@ -36,6 +36,7 @@ function renderSubtask(todo) {
     subtask_div.classList.add("subtask");
 
     const checkbox = document.createElement("input");
+    checkbox.classList.add("subtask-checkbox");
     checkbox.type = "checkbox";
     checkbox.checked = subtask.isDone;
     checkbox.id = `${todo.id}-subtask-${i}`;
