@@ -7,6 +7,7 @@ export class Todo {
     this.dueDate = dueDate;
     this.priority = priority;
     this.subtasks = [];
+    this.isDone = false;
   }
 
   get id() {
@@ -15,6 +16,26 @@ export class Todo {
 
   addSubtask(description) {
     this.subtasks.push(new Subtask(description));
+  }
+}
+
+export class Priority {
+  static LOW = new Priority("low", "green");
+  static NORMAL = new Priority("normal", "blue");
+  static HIGH = new Priority("high", "red");
+
+  constructor(level, color) {
+    this.level = level;
+    this.color = color;
+    Object.freeze(this);
+  }
+
+  static values() {
+    return [Priority.LOW, Priority.NORMAL, Priority.HIGH];
+  }
+
+  static fromLevel(level) {
+    return Priority.values().find((p) => p.level === level);
   }
 }
 

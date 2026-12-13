@@ -1,5 +1,5 @@
 import "./styles.css";
-import { Todo } from "./model/todo.js";
+import { Priority, Todo } from "./model/todo.js";
 import { renderTodo } from "./view/todo.js";
 import { renderProject, renderProjectsList } from "./view/project.js";
 import { Project, Projects } from "./model/project.js";
@@ -26,14 +26,24 @@ function init_projects() {
     "Add buttons",
     "Add buttons to this app",
     "asap",
-    "high",
+    Priority.fromLevel("high"),
   );
 
   default_project.addTodo(todo1);
 
-  const todo2 = new Todo("Vaiselle", "Faire la vaiselle", "demain", "eleve");
+  const todo2 = new Todo(
+    "Vaiselle",
+    "Faire la vaiselle",
+    "demain",
+    Priority.fromLevel("high"),
+  );
   todo1.addSubtask("Acheter du liquide vaiselle");
-  const todo3 = new Todo("Lessive", "Faire la Lessive", "bientot", "eleve");
+  const todo3 = new Todo(
+    "Lessive",
+    "Faire la Lessive",
+    "bientot",
+    Priority.fromLevel("high"),
+  );
 
   housekeeping_project.addTodo(todo2);
   housekeeping_project.addTodo(todo3);
@@ -91,7 +101,7 @@ function handleTodoCreation(projects) {
         data.get("todo-name"),
         data.get("todo-description"),
         data.get("todo-due-date"),
-        data.get("todo-priority"),
+        Priority.fromLevel(data.get("todo-priority")),
       ),
     );
     todo_creation_form.reset();

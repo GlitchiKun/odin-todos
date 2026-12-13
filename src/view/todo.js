@@ -18,6 +18,8 @@ export function renderTodo(todo) {
   optionButton.textContent = "..."; //TODO changer
   summary.appendChild(optionButton);
 
+  summary.style.color = todo.priority.color;
+
   details.appendChild(summary);
 
   details.appendChild(renderSubtask(todo));
@@ -36,13 +38,13 @@ function renderSubtask(todo) {
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.checked = subtask.isDone;
-    checkbox.id = `${todo.id}-subtask-${i}`
+    checkbox.id = `${todo.id}-subtask-${i}`;
     subtask_div.appendChild(checkbox);
 
     //TODO à modifier, on ne peut pas cliquer sur le texte pour cocher la checkbox
     const label = document.createElement("label");
     label.classList.add("todo-description");
-    label.htmlFor = `${todo.id}-subtask-${i}`
+    label.htmlFor = `${todo.id}-subtask-${i}`;
     label.textContent = subtask.description;
     subtask_div.appendChild(label);
 
